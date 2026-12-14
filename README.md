@@ -154,6 +154,15 @@ cross-origin traffic to the modem is needed.
 
 ## Installation
 
+### OpenWrt 25.12.6 note
+
+OpenWrt 25.12.6 hardened `rpcd`/`cgi-io` (path canonicalisation before ACL
+checks). This app now drives the backend through `rpcd` file exec instead of
+`cgi-io`, so it keeps working on 25.12.6. Make sure `curl` and `jsonfilter`
+are installed (see the `apk`/`opkg` lines below) — the status page shows
+"Cannot reach the ZTE MC7500…" when either the backend or its dependencies
+are missing.
+
 ### Option A — full LuCI app from GitHub (manual copy)
 
 On the router (SSH), download and unpack the repo, then copy the files
@@ -172,6 +181,8 @@ cp openwrt-mc7500-main/root/etc/config/zte_mc7500 /etc/config/zte_mc7500
 cp openwrt-mc7500-main/root/usr/share/luci/menu.d/* /usr/share/luci/menu.d/
 cp openwrt-mc7500-main/root/usr/share/rpcd/acl.d/* /usr/share/rpcd/acl.d/
 chmod +x /usr/bin/zte_mc7500 /etc/init.d/zte-mc7500
+# On OpenWrt 25.12+ (apk) make sure the backend deps are present:
+apk add curl jsonfilter 2>/dev/null || opkg install curl jsonfilter
 /etc/init.d/zte-mc7500 enable
 /etc/init.d/rpcd restart
 rm -rf /tmp/luci-*
@@ -207,6 +218,8 @@ scheduled-reboot cron management over SSH:
 wget -O /usr/bin/zte_mc7500 \
   https://raw.githubusercontent.com/xiphoideuz/openwrt-mc7500/main/root/usr/bin/zte_mc7500
 chmod +x /usr/bin/zte_mc7500
+# OpenWrt 25.12+ (apk):
+apk add curl jsonfilter 2>/dev/null || opkg install curl jsonfilter
 zte_mc7500 status
 ```
 

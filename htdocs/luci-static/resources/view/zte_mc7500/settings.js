@@ -85,10 +85,10 @@ return view.extend({
 				ui.showModal(_('Applying schedule…'), [
 					E('p', { 'class': 'spinning' }, _('Updating Scheduled Tasks…'))
 				]);
-				return L.resolveDefault(fs.exec_direct(BACKEND,
+				return L.resolveDefault(fs.exec(BACKEND,
 					['schedule', 'apply']), null).then(function() {
 					ui.hideModal();
-					return L.resolveDefault(fs.exec_direct(BACKEND,
+					return L.resolveDefault(fs.exec(BACKEND,
 						['schedule', 'show']), null).then(function(res) {
 						ui.addNotification(null, E('pre', {},
 							(res || '').trim() || _('Schedule applied.')), 'info');

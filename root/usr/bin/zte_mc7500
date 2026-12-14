@@ -36,7 +36,7 @@ BASE="https://${ZTE_IP}"
 UA="Mozilla/5.0 (X11; Linux aarch64) zte_mc7500/1.0"
 CTIMEOUT=8
 ZERO="00000000000000000000000000000000"
-VERSION="1.3.1"
+VERSION="1.3.2"
 
 CJ=""      # cookie jar
 STOK=""    # session token
@@ -67,7 +67,7 @@ ubus() {
   _body='[{"jsonrpc":"2.0","id":'"$REQ_ID"',"method":"call","params":["'"$STOK"'","'"$_obj"'","'"$_mtd"'",'"$_args"']}]'
   dbg "POST /ubus $_obj/$_mtd (id=$REQ_ID mode=$_mode tag=$_tag)"
   dbg "$_body"
-  curl -sk -m "$CTIMEOUT" -c "$CJ" -b "$CJ" \
+  curl -sk --http1.1 -m "$CTIMEOUT" -c "$CJ" -b "$CJ" \
     -A "$UA" \
     -X POST "${BASE}/ubus/?t=${_ts}" \
     -H "Content-Type: application/json" \

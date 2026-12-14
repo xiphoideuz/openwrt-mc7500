@@ -156,7 +156,7 @@ return view.extend({
 		var args = ['status', '--json'];
 		if (cache > 0)
 			args = args.concat(['--cache', String(cache)]);
-		return L.resolveDefault(fs.exec_direct(BACKEND, args), null).then(function(res) {
+		return L.resolveDefault(fs.exec(BACKEND, args), null).then(function(res) {
 			return parseJson(res);
 		});
 	},
@@ -165,10 +165,10 @@ return view.extend({
 		/* strictly serial: concurrent backend runs log into the modem
 		   at the same time and kick each other's sessions */
 		return L.resolveDefault(
-			fs.exec_direct(BACKEND, ['bands', '--json', '--cache', String(cache)]), null
+			fs.exec(BACKEND, ['bands', '--json', '--cache', String(cache)]), null
 		).then(parseJson).then(function(bands) {
 			return L.resolveDefault(
-				fs.exec_direct(BACKEND, ['apn', '--json', '--cache', String(cache)]), null
+				fs.exec(BACKEND, ['apn', '--json', '--cache', String(cache)]), null
 			).then(parseJson).then(function(apn) {
 				return [bands, apn];
 			});
@@ -347,7 +347,7 @@ return view.extend({
 		ui.showModal(_('Please wait…'), [
 			E('p', { 'class': 'spinning' }, doneMsg || _('Sending command to the ODU…'))
 		]);
-		L.resolveDefault(fs.exec_direct(BACKEND, [cmd]), null).then(function() {
+		L.resolveDefault(fs.exec(BACKEND, [cmd]), null).then(function() {
 			/* session-changing commands invalidate the cache */
 			return self.fetchStatus(0);
 		}).then(function(json) {
@@ -420,7 +420,7 @@ return view.extend({
 							E('p', { 'class': 'spinning' },
 								_('Reboot command sent. Waiting for the ODU to come back…'))
 						]);
-						L.resolveDefault(fs.exec_direct(BACKEND, ['restart']), null)
+						L.resolveDefault(fs.exec(BACKEND, ['restart']), null)
 							.then(function() {
 								window.setTimeout(function() {
 									ui.hideModal();

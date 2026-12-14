@@ -46,9 +46,9 @@ return view.extend({
 	refreshAll: function() {
 		var self = this;
 		return L.resolveDefault(Promise.all([
-			L.resolveDefault(fs.exec_direct(BACKEND, ['bands', '--json']), null).then(parseRes),
-			L.resolveDefault(fs.exec_direct(BACKEND, ['states', 'list', '--json']), null).then(parseRes),
-			L.resolveDefault(fs.exec_direct(BACKEND, ['apn', '--json']), null).then(parseRes)
+			L.resolveDefault(fs.exec(BACKEND, ['bands', '--json']), null).then(parseRes),
+			L.resolveDefault(fs.exec(BACKEND, ['states', 'list', '--json']), null).then(parseRes),
+			L.resolveDefault(fs.exec(BACKEND, ['apn', '--json']), null).then(parseRes)
 		]), [null, null, null]).then(function(r) {
 			self.updateBands(r[0]);
 			self.updateStates(r[1]);
@@ -161,7 +161,7 @@ return view.extend({
 						ui.showModal(_('Please wait…'), [
 							E('p', { 'class': 'spinning' }, _('Sending command to the ODU…'))
 						]);
-						L.resolveDefault(fs.exec_direct(BACKEND, argv), null).then(function(res) {
+						L.resolveDefault(fs.exec(BACKEND, argv), null).then(function(res) {
 							ui.hideModal();
 							ui.addNotification(null,
 								E('pre', {}, rawOut(res) || _('Done.')), 'info');
@@ -222,7 +222,7 @@ return view.extend({
 		ui.showModal(_('Please wait…'), [
 			E('p', { 'class': 'spinning' }, _('Saving radio state…'))
 		]);
-		L.resolveDefault(fs.exec_direct(BACKEND,
+		L.resolveDefault(fs.exec(BACKEND,
 			['states', 'save', val]), null).then(function(res) {
 			ui.hideModal();
 			ui.addNotification(null,
